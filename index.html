@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Money Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+
+    .circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #1e293b;
+      border: 3px solid;
+    }
+
+    .green { border-color: #2ecc71; }
+    .red { border-color: #e74c3c; }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-weight: bold;
+    }
+
+    .movimento {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #334155;
+    }
+
+    .spesa { color: #e74c3c; }
+    .entrata { color: #2ecc71; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Money Tracker</h1>
+
+    <div class="row">
+      <div class="circle green">
+        <div>Entrate</div>
+        <div id="entrate">0 €</div>
+      </div>
+
+      <div class="circle red">
+        <div>Spese</div>
+        <div id="spese">0 €</div>
+      </div>
+    </div>
+
+    <h3 id="saldo">Saldo: 0 €</h3>
+
+    <input id="desc" placeholder="Descrizione">
+    <input id="amount" type="number" placeholder="Importo">
+
+    <select id="type">
+      <option value="entrata">Entrata</option>
+      <option value="spesa">Spesa</option>
+    </select>
+
+    <button onclick="add()">Aggiungi</button>
+
+    <div id="list"></div>
+  </div>
+
+<script>
+let movimenti = [];
+
+function add() {
+  const desc = document.getElementById("desc").value;
+  const amount = parseFloat(document.getElementById("amount").value);
+  const type = document.getElementById("type").value;
+
+  if (!amount) return;
+
+  movimenti.unshift({ desc, amount, type });
+
+  update();
+}
+
+function update() {
+  let entrate = 0;
+  let spese = 0;
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  movimenti.forEach(m => {
+    if (m.type === "entrata") entrate += m.amount;
+    else spese += m.amount;
+
+    const div = document.createElement("div");
+    div.className = "movimento";
+    div.innerHTML = `
+      <span>${m.desc || "Senza descrizione"}</span>
+      <span class="${m.type}">${m.type === "entrata" ? "+" : "-"}${m.amount} €</span>
+    `;
+    list.appendChild(div);
+  });
+
+  document.getElementById("entrate").innerText = entrate + " €";
+  document.getElementById("spese").innerText = spese + " €";
+  document.getElementById("saldo").innerText = "Saldo: " + (entrate - spese) + " €";
+}
+</script>
+
+</body>
+</html>
